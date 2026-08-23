@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ITIL 4 Strategic Leader (SL) Practice Exam</title>
+<style>
+:root{--bg:#0b1020;--card:#151c2e;--fg:#e8ecf5;--muted:#9aa6c0;--accent:#6ea8fe;--good:#3ecf8e;--bad:#ff6b6b;--line:#26304a}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--fg);line-height:1.5}
+header{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+header h1{font-size:1.15rem;margin:0;font-weight:650}
+.pill{background:#1d2742;border:1px solid var(--line);color:var(--muted);padding:3px 10px;border-radius:999px;font-size:.78rem}
+.spacer{flex:1}
+button{cursor:pointer;border:1px solid var(--line);background:#1b2540;color:var(--fg);padding:9px 16px;border-radius:8px;font-size:.92rem;transition:.15s}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:#08101f;border-color:var(--accent);font-weight:600}
+button:disabled{opacity:.45;cursor:not-allowed}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 22px;border-bottom:1px solid var(--line)}
+.modebtns button.active{background:var(--accent);color:#08101f;border-color:var(--accent)}
+#timer{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.9rem}
+main{padding:22px;max-width:820px;margin:0 auto}
+#quiz{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}
+.qdomain{font-size:.74rem;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.qno{font-size:.8rem;color:var(--muted)}
+.question{font-size:1.05rem;margin-bottom:18px;font-weight:550}
+.options{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:9px;background:#121a2e;transition:.12s}
+.opt:hover{border-color:var(--accent)}
+.opt input{accent-color:var(--accent);width:17px;height:17px}
+.opt.correct{border-color:var(--good);background:rgba(62,207,142,.12)}
+.opt.wrong{border-color:var(--bad);background:rgba(255,107,107,.12)}
+.opt.dim{opacity:.55}
+.exp{margin-top:16px;padding:13px 15px;border-left:3px solid var(--accent);background:#101a30;border-radius:6px;font-size:.92rem;color:#cdd6ea}
+.qnav{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:10px}
+.qnav .qcontrols{display:flex;gap:10px}
+.score{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;margin-top:22px;display:none}
+.score h2{margin-top:0}
+.big{font-size:2.4rem;font-weight:700;margin:6px 0}
+.legend{font-size:.85rem;color:var(--muted);margin-top:8px}
+#pie{display:flex;flex-direction:column;align-items:center;margin:16px 0}
+#pie svg{max-width:240px}
+.pielabel{font-size:.8rem;color:var(--muted);text-align:center;margin-top:4px}
+.break{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+.brow{display:flex;justify-content:space-between;gap:12px;font-size:.9rem;padding:9px 12px;background:#121a2e;border:1px solid var(--line);border-radius:8px}
+.brow .pct{font-weight:650}
+.rec{margin-top:18px;padding:16px;border:1px solid var(--good);border-radius:10px;background:rgba(62,207,142,.08);display:none}
+.rec h3{margin:0 0 8px;font-size:1rem}
+.rec ul{margin:6px 0 0;padding-left:20px;font-size:.9rem;color:#cdd6ea}
+#review{margin-top:20px}
+.review-item{padding:13px 15px;border:1px solid var(--line);border-radius:9px;margin-bottom:10px;background:#121a2e}
+.review-item .rq{font-weight:550;margin-bottom:6px}
+.review-item .rr{font-size:.85rem}
+.review-item .ok{color:var(--good)}
+.review-item .no{color:var(--bad)}
+.review-item .rx{font-size:.84rem;color:#cdd6ea;margin-top:6px}
+footer{padding:18px 22px;color:var(--muted);font-size:.78rem;border-top:1px solid var(--line);margin-top:30px}
+a{color:var(--accent)}
+</style></head>
+<body>
+<header>
+  <h1>ITIL 4 Strategic Leader (SL) Practice Exam</h1>
+  <span class="pill">ITIL 4</span>
+  <span class="pill">60 questions</span>
+  <span class="spacer"></span>
+  <span id="progress" class="pill">Answered 0 / 60</span>
+</header>
+
+<div class="toolbar">
+  <div class="modebtns">
+    <button id="btnStudy" class="active" onclick="setMode('study')">Study mode</button>
+    <button id="btnExam" onclick="setMode('exam')">Exam mode</button>
+  </div>
+  <span id="timer"></span>
+  <span class="spacer"></span>
+  <button id="endBtn" class="primary" onclick="endExam()">End exam</button>
+  <button onclick="resetExam()">Reset</button>
+</div>
+
+<main>
+  <div id="quiz"></div>
+  <div class="score" id="score">
+    <h2>Result</h2>
+    <div class="big"><span id="scnum">0</span><span style="font-size:1rem;color:var(--muted)"> / 60</span></div>
+    <div id="verdict" class="legend"></div>
+    <div id="pie"></div>
+    <div class="break" id="breakdown"></div>
+    <div class="rec" id="rec"><h3>Focus area - weakest module</h3><ul id="recul"></ul></div>
+    <div id="review"></div>
+  </div>
+</main>
+
+<footer>
+  Self-made study companion for the ITIL 4 Strategic Leader (SL) designation, covering the two core modules: ITIL 4 Strategist Direct, Plan &amp; Improve (DPI) and ITIL 4 Leader Digital &amp; IT Strategy (DITS). Not an official AXELOS/PeopleCert product.
+  Pair with the official <a href="https://www.axelos.com/certifications/itil-service-management/itil-strategic-leader" target="_blank">ITIL 4 SL</a> guidance.
+</footer>
+
+<script>
+const DOMAINS = {"D":"Direct, Plan & Improve (Strategist)","T":"Digital & IT Strategy (Leader)"};
+const STUDYGUIDE = {"D":["DPI = direction + improvement.","Seven guiding principles.","Six value chain activities; CSF/KPI."],"T":["DITS = align digital/IT with business.","PESTLE external forces; ecosystem co-creation.","Agile strategy; outcome KPIs; digital readiness."]};
+const Q = [{"d":"D","q":"The purpose of Direct, Plan & Improve is to:","o":["Only approve budgets at once before confirming at once before confirming","Only hire staff before confirming at once before confirming at once","Provide a unified direction and the ability to improve at all levels","Only manage incidents to save time to save time"],"a":2,"x":"DPI = direction + improvement everywhere."},{"d":"D","q":"A strategy in ITIL 4 should be:","o":["Aligned to the organization's purpose and value streams","Unrelated to goals to stay safe to stay safe","Fixed forever to close it out to reduce noise and note it","Secret to avoid friction without analysis"],"a":0,"x":"Strategy aligns to purpose."},{"d":"D","q":"The difference between vision and mission is:","o":["Mission is the future to save time to save time","Vision is daily work at once before confirming","Vision is the aspiration; mission is the reason for existence","They are identical to stay safe to stay safe to stay safe"],"a":2,"x":"Vision = aspiration; mission = purpose."},{"d":"D","q":"A guiding principle in ITIL 4 is:","o":["A recommendation that guides behavior across all activities","A rigid rule and assume to keep peace without analysis before confirming","A financial control and note it to stay safe to stay safe","A job title without analysis before confirming at once before confirming at once"],"a":0,"x":"Guiding principles guide behavior."},{"d":"D","q":"'Focus on value' means:","o":["All activity should contribute to value for the stakeholder","Ignore users and assume to keep peace without analysis","Maximize cost to close it out to reduce noise and note it","Avoid outcomes and skip the step and note it to stay safe"],"a":0,"x":"Everything should create value."},{"d":"D","q":"'Start where you are' advises you to:","o":["Ignore the present to stay safe to stay safe to stay safe to stay safe","Rebuild from zero blindly and hope to save time to save time","Copy others without analysis before confirming at once before confirming","Assess the current state before changing, rather than assume"],"a":3,"x":"Start where you are = assess first."},{"d":"D","q":"'Progress iteratively with feedback' means:","o":["No feedback without analysis before confirming at once","Fixed scope without analysis before confirming at once before confirming","Deliver in manageable steps and adjust using feedback","One big bang and assume to keep peace without analysis before confirming"],"a":2,"x":"Iterate with feedback."},{"d":"D","q":"'Collaborate and promote visibility' means:","o":["Avoid sharing to close it out to reduce noise","Work together and make work transparent","Hide work and move on as a shortcut","Work in silos to close it out to reduce noise and note it"],"a":1,"x":"Collaborate; make work visible."},{"d":"D","q":"'Think and work holistically' means:","o":["Optimize one part only without review","Ignore context and skip the step and note it","Work in isolation and defer it and defer it and defer it and defer it","Consider the whole system and its interdependencies"],"a":3,"x":"Holistic = whole-system view."},{"d":"D","q":"'Keep it simple and practical' means:","o":["Use the minimum that works and avoid unnecessary complexity","Add complexity and skip the step and note it to stay safe to stay safe","Document everything and note it to stay safe to stay safe to stay safe","Avoid outcomes and skip the step and note it to stay safe to stay safe to stay safe"],"a":0,"x":"Simple and practical wins."},{"d":"D","q":"'Optimize and automate' means:","o":["Avoid improvement and defer it and defer it","Improve the process before automating it","Automate first, fix later and hope to save time to save time","Never automate and skip the step"],"a":1,"x":"Optimize then automate."},{"d":"D","q":"A policy in ITIL is:","o":["A documented organizational intent or direction","A piece of code before confirming at once","A server as a shortcut and move on as a shortcut","An incident without analysis before confirming at once before confirming"],"a":0,"x":"Policy = intent/direction."},{"d":"D","q":"The ITIL value chain has how many activities?","o":["Ten to look decisive without telling them before confirming","Six: plan, improve, engage, design/build, deliver/support, obtain/build","Three and hope to save time to save time to save time","Two to look decisive without telling them before confirming at once"],"a":1,"x":"Six value chain activities."},{"d":"D","q":"Continual improvement should be:","o":["Done once and move on as a shortcut and move on as a shortcut and move on","Avoided without telling them before confirming at once","Outsourced only before confirming at once before confirming","Embedded into every activity, not a separate phase"],"a":3,"x":"Improvement is everywhere."},{"d":"D","q":"The measurement of outcomes uses:","o":["Opinions only to close it out to reduce noise and note it","No metrics to keep peace without analysis before confirming","Budgets only and assume to keep peace without analysis","Critical success factors and key performance indicators"],"a":3,"x":"CSF and KPI measure outcomes."},{"d":"D","q":"A critical success factor (CSF) is:","o":["A defect as a shortcut and move on as a shortcut and move on","Something that must happen for an objective to succeed","A metric value and skip the step and note it","A server name to close it out to reduce noise and note it to stay safe"],"a":1,"x":"CSF = required condition."},{"d":"D","q":"A key performance indicator (KPI) is:","o":["A risk to avoid friction without analysis before confirming","A change as a shortcut and move on as a shortcut","A measurable that shows how well a CSF is being achieved","A policy as a shortcut and move on as a shortcut and move on as a shortcut"],"a":2,"x":"KPI = measurable of CSF."},{"d":"D","q":"Risk in ITIL 4 is defined as:","o":["A change request to reduce noise and note it","A server as a shortcut and move on as a shortcut","The effect of uncertainty on objectives","A known error to close it out to reduce noise"],"a":2,"x":"Risk = uncertainty effect."},{"d":"D","q":"The 'risk management' practice aims to:","o":["Ignore uncertainty to stay safe to stay safe to stay safe to stay safe","Avoid planning and skip the step and note it","Ensure risks are understood and managed to enable value","Eliminate all risk to stay safe to stay safe to stay safe to stay safe"],"a":2,"x":"Manage risk to enable value."},{"d":"D","q":"A service portfolio is used to:","o":["Manage the full set of services across their lifecycle","Track incidents only at once before confirming at once before confirming","Store passwords before confirming at once before confirming","Hire staff to keep peace without analysis before confirming at once"],"a":0,"x":"Portfolio = all services lifecycle."},{"d":"D","q":"The purpose of 'plan' in the value chain is to:","o":["Resolve incidents and defer it and defer it and defer it and defer it","Build code to keep peace without analysis before confirming at once","Pay invoices and assume to keep peace without analysis before confirming","Ensure a shared understanding of vision, status and improvement"],"a":3,"x":"Plan = shared vision/direction."},{"d":"D","q":"The purpose of 'improve' in the value chain is to:","o":["Fix prices to keep peace without analysis before confirming","Hire people without analysis before confirming","Ensure services continually meet evolving needs","Stop changes and assume to keep peace without analysis"],"a":2,"x":"Improve = continual relevance."},{"d":"D","q":"A governance body in an organization:","o":["Sets direction, evaluates and oversees performance","Writes code without analysis before confirming","Runs servers and assume to keep peace without analysis","Approves tickets to reduce noise and note it to stay safe"],"a":0,"x":"Governance sets/evaluates direction."},{"d":"D","q":"The difference between governance and management is:","o":["Governance sets direction; management executes within it","They are identical to stay safe to stay safe to stay safe","Management sets law and note it to stay safe","Governance runs servers to look decisive without telling them"],"a":0,"x":"Governance directs; management executes."},{"d":"D","q":"Communication principles in DPI include:","o":["Secrecy without telling them before confirming at once before confirming","No feedback without analysis before confirming at once before confirming at once","Targeted, two-way and ongoing rather than one-off broadcasts","One-way memos to close it out to reduce noise and note it to stay safe"],"a":2,"x":"Communication is targeted/two-way."},{"d":"D","q":"An operating model describes:","o":["How the organization delivers value through roles, processes and tech","Only the budget before confirming at once before confirming","Only the logo to close it out to reduce noise and note it to stay safe","Only the office before confirming at once before confirming"],"a":0,"x":"Operating model = how value is delivered."},{"d":"D","q":"Financial management for IT services ensures:","o":["No tracking without analysis before confirming at once","Value is delivered within the funding and cost constraints","No budget and move on as a shortcut and move on as a shortcut and move on","Unlimited spend before confirming at once before confirming"],"a":1,"x":"Financial mgmt balances value/cost."},{"d":"D","q":"A measurable objective should be:","o":["Vague and hope to save time to save time to save time","Unmeasurable and assume to keep peace without analysis before confirming at once","Secret to avoid friction without analysis before confirming","Specific, measurable, achievable, relevant and time-bound (SMART)"],"a":3,"x":"SMART objectives."},{"d":"D","q":"The 'improvement of the value chain' is supported by:","o":["Fixed processes only at once before confirming","No model as a shortcut and move on","Blame and hope to save time to save time to save time","The improvement model applied at every activity"],"a":3,"x":"Improvement model everywhere."},{"d":"D","q":"Leading change effectively requires:","o":["Ignoring people before confirming at once before confirming at once before confirming","No sponsor to keep peace without analysis before confirming","Clear communication, sponsorship and addressing resistance","Surprise announcements without review before checking"],"a":2,"x":"Change needs comms/sponsorship."},{"d":"D","q":"The purpose of a value stream mapping is to:","o":["Avoid metrics to close it out to reduce noise and note it to stay safe","Visualize steps and remove waste to improve flow of value","Hide steps to keep peace without analysis before confirming at once before confirming","Add handoffs and assume to keep peace without analysis"],"a":1,"x":"Mapping removes waste."},{"d":"T","q":"The purpose of Digital & IT Strategy (DITS) is to:","o":["Only approve budgets at once before confirming at once before confirming at once","Align digital and IT strategy with the organization's business strategy","Only manage servers and note it to stay safe to stay safe to stay safe to stay safe to stay safe","Only write code before confirming at once before confirming at once"],"a":1,"x":"DITS = align digital/IT with business."},{"d":"T","q":"Digital transformation is about:","o":["Cutting staff to close it out to reduce noise","Using digital tech to change how the organization creates value","Buying new laptops to stay safe to stay safe","Renaming the IT dept at once before confirming at once before confirming at once before confirming"],"a":1,"x":"Transformation changes value creation."},{"d":"T","q":"A digital organization is characterized by:","o":["Paper processes before confirming at once before confirming","No data without telling them before confirming","Using data and technology as a core part of its strategy","Avoiding technology and note it to stay safe to stay safe"],"a":2,"x":"Digital org embeds tech/data."},{"d":"T","q":"The 'TEMAG' (PESTLE) external factors include:","o":["Political, Economic, Social, Technological, Environmental, Legal","Only internal politics without review before checking without telling them","Only weather and assume to keep peace without analysis before confirming at once","Only budgets and assume to keep peace without analysis before confirming"],"a":0,"x":"PESTLE = external forces."},{"d":"T","q":"Customer experience (CX) is a strategic priority because:","o":["It has no value before confirming at once","It drives differentiation and retention in digital markets","It is ignored to close it out to reduce noise and note it","It only costs money and note it to stay safe to stay safe"],"a":1,"x":"CX drives differentiation."},{"d":"T","q":"An ecosystem in DITS refers to:","o":["An internal team to reduce noise and note it to stay safe to stay safe","The network of partners and platforms an organization operates within","A single server before confirming at once before confirming at once before confirming","One vendor to keep peace without analysis before confirming at once before confirming"],"a":1,"x":"Ecosystem = partner network."},{"d":"T","q":"The 'digital leadership' concept emphasizes:","o":["Command and control only before checking without telling them","Avoiding change before confirming at once","No vision and move on as a shortcut and move on as a shortcut","Leading change and building a digital-ready culture"],"a":3,"x":"Leadership enables digital culture."},{"d":"T","q":"A business model describes:","o":["Only the org chart to stay safe to stay safe to stay safe to stay safe","Only the logo to close it out to reduce noise and note it to stay safe","Only the office before confirming at once","How the organization creates, delivers and captures value"],"a":3,"x":"Business model = value logic."},{"d":"T","q":"Disruptive innovation typically:","o":["Avoids markets and skip the step and note it","Starts simple and moves upmarket, displacing incumbents","Starts premium and skip the step and note it to stay safe","Never scales and assume to keep peace without analysis"],"a":1,"x":"Disruption starts simple/low-end."},{"d":"T","q":"The 'automation of services' through AI aims to:","o":["Replace all staff instantly without telling them before confirming","Slow delivery to close it out to reduce noise","Add risk only to close it out to reduce noise and note it","Augment human capability and improve speed/consistency"],"a":3,"x":"AI augments humans."},{"d":"T","q":"A vision for digital strategy should be:","o":["Fixed forever to close it out to reduce noise and note it to stay safe to stay safe","Clear, compelling and connected to customer and business needs","Vague and hope to save time to save time to save time","Secret to avoid friction without analysis before confirming"],"a":1,"x":"Vision must be clear/compelling."},{"d":"T","q":"The 'strategic flexibility' principle means:","o":["Being able to pivot and adapt strategy as conditions change","Never changing and skip the step and note it to stay safe to stay safe","Fixed plans without analysis before confirming at once before confirming","Ignoring markets to reduce noise and note it to stay safe to stay safe to stay safe"],"a":0,"x":"Flexibility = adapt to change."},{"d":"T","q":"Trends such as cloud, AI and IoT are:","o":["Ignored without telling them before confirming at once before confirming","Costs only to keep peace without analysis before confirming","Enablers that reshape how value is created and delivered","Threats only and assume to keep peace without analysis"],"a":2,"x":"Tech trends are enablers."},{"d":"T","q":"The 'customer journey' mapping helps by:","o":["Hiding steps and assume to keep peace without analysis","Adding friction before confirming at once before confirming at once before confirming","Avoiding users and skip the step and note it","Revealing pain points and opportunities across touchpoints"],"a":3,"x":"Journey maps reveal friction."},{"d":"T","q":"A balanced scorecard perspective includes:","o":["Financial, customer, internal process and learning/growth views","Only finance and assume to keep peace","Only IT without telling them before confirming at once before confirming at once","Only HR without telling them before confirming"],"a":0,"x":"Balanced scorecard = 4 views."},{"d":"T","q":"The 'information and technology' dimension considers:","o":["Only people without analysis before confirming at once","Only buildings and skip the step and note it to stay safe to stay safe","Only contracts and skip the step and note it to stay safe to stay safe","How data, apps, infrastructure and platforms support strategy"],"a":3,"x":"Info/tech dimension = enablers."},{"d":"T","q":"A strategic risk is:","o":["A typo to avoid friction without analysis before confirming","A ticket as a shortcut and move on as a shortcut","A threat to the achievement of strategic objectives","A server fault and skip the step and note it to stay safe to stay safe"],"a":2,"x":"Strategic risk hits objectives."},{"d":"T","q":"The purpose of a digital strategy roadmap is to:","o":["Sequence initiatives to realize the strategy over time","Fix one date and assume to keep peace without analysis before confirming","Avoid planning and skip the step and note it","Hide priorities before confirming at once before confirming at once"],"a":0,"x":"Roadmap sequences initiatives."},{"d":"T","q":"'Service economy' thinking shifts focus to:","o":["Products only to close it out to reduce noise and note it to stay safe","Hardware only to close it out to reduce noise","No value as a shortcut and move on as a shortcut","Outcomes and experiences rather than just products"],"a":3,"x":"Service economy = outcomes."},{"d":"T","q":"The 'agile strategy' approach favors:","o":["Annual only without analysis before confirming at once before confirming","Short feedback loops and adaptive planning over fixed plans","Rigid plans without analysis before confirming","No feedback without analysis before confirming"],"a":1,"x":"Agile strategy = adaptive."},{"d":"T","q":"Measuring strategy success requires:","o":["Outcome-based KPIs tied to strategic objectives","No metrics to keep peace without analysis","Opinions only to close it out to reduce noise and note it","Budgets only and assume to keep peace without analysis before confirming"],"a":0,"x":"Outcome KPIs measure strategy."},{"d":"T","q":"A 'platform' business model:","o":["Avoids users and assume to keep peace without analysis","Has no network and skip the step and note it to stay safe to stay safe","Connects producers and consumers and captures value from the network","Sells only one product without review before checking without telling them before confirming"],"a":2,"x":"Platform = network value."},{"d":"T","q":"The 'digitization vs digitalization' distinction is:","o":["Neither matters before confirming at once before confirming","Digitization = convert to digital; digitalization = change processes via digital","They are identical to stay safe to stay safe to stay safe to stay safe to stay safe","Both mean buying PCs at once before confirming at once before confirming at once before confirming at once"],"a":1,"x":"Digitize = convert; digitalize = transform."},{"d":"T","q":"Culture change for digital requires:","o":["Leadership role-modeling, incentives and psychological safety","Fear before checking without telling them","No incentives to close it out to reduce noise and note it","Ignoring people before confirming at once before confirming at once"],"a":0,"x":"Culture needs leadership/safety."},{"d":"T","q":"The 'operating model for digital' includes:","o":["Waterfall only and skip the step and note it to stay safe","Silos and hope to save time to save time to save time to save time to save time","Manual only without analysis before confirming","Agile teams, DevOps and product management ways of working"],"a":3,"x":"Digital operating model = agile/DevOps."},{"d":"T","q":"A 'value co-creation' ecosystem means:","o":["Fixed contracts before confirming at once before confirming","Partners jointly create value rather than transacting in isolation","Single vendor only to stay safe to stay safe to stay safe to stay safe to stay safe","No partners without analysis before confirming"],"a":1,"x":"Ecosystem co-creates value."},{"d":"T","q":"The 'technology estate' should be:","o":["Maximally complex and defer it and defer it and defer it and defer it","Outdated on purpose and note it to stay safe to stay safe to stay safe","Rationalized and aligned to support the digital strategy","Ignored without telling them before confirming at once before confirming"],"a":2,"x":"Estate aligned to strategy."},{"d":"T","q":"The difference between strategy and tactics is:","o":["They are the same and defer it and defer it and defer it and defer it","Tactics set vision to stay safe to stay safe to stay safe to stay safe","Strategy is daily and defer it and defer it and defer it","Strategy is the long-term direction; tactics are the execution steps"],"a":3,"x":"Strategy = direction; tactics = execution."},{"d":"T","q":"A 'digital readiness assessment' evaluates:","o":["Only the logo to close it out to reduce noise and note it to stay safe to stay safe","Only the office before confirming at once before confirming at once before confirming","Capabilities, culture and technology maturity for transformation","Only the budget before confirming at once before confirming"],"a":2,"x":"Readiness = capability/culture/tech."}];
+const EXAM_MINUTES = 120;
+const PASS_PCT = 70;
+
+let mode = 'study';
+let current = 0;
+const answers = new Array(Q.length).fill(null);
+const revealed = new Array(Q.length).fill(false);
+let timer = null, remaining = EXAM_MINUTES*60;
+const quiz = document.getElementById('quiz');
+
+function setMode(m){
+  mode = m;
+  document.getElementById('btnStudy').classList.toggle('active', m==='study');
+  document.getElementById('btnExam').classList.toggle('active', m==='exam');
+  document.getElementById('timer').style.visibility = (m==='exam') ? 'visible':'hidden';
+  if(m==='exam'){ startTimer(); } else { stopTimer(); document.getElementById('timer').textContent=''; }
+  renderCurrent();
+}
+function startTimer(){
+  stopTimer();
+  remaining = EXAM_MINUTES*60;
+  updateTimer();
+  timer = setInterval(()=>{ remaining--; updateTimer(); if(remaining<=0){ stopTimer(); endExam(); } },1000);
+}
+function stopTimer(){ if(timer){ clearInterval(timer); timer=null; } }
+function updateTimer(){
+  const m=Math.floor(remaining/60), s=remaining%60;
+  document.getElementById('timer').textContent='Time '+m+':'+(s<10?'0':'')+s;
+}
+function updateProgress(){
+  const n=answers.filter(a=>a!==null).length;
+  document.getElementById('progress').textContent='Answered '+n+' / '+Q.length;
+}
+function renderCurrent(){
+  const q=Q[current];
+  let hs='<div class="qhead"><span class="qdomain">'+DOMAINS[q.d]+'</span><span class="qno">Question '+(current+1)+' of '+Q.length+'</span></div>';
+  hs+='<div class="question">'+q.q+'</div><div class="options">';
+  const chosen=answers[current];
+  const show=revealed[current];
+  q.o.forEach((opt,i)=>{
+    let cls='opt';
+    if(show){
+      if(i===q.a) cls+=' correct';
+      else if(chosen===i) cls+=' wrong';
+      else cls+=' dim';
+    }
+    hs+='<label class="'+cls+'"><input type="radio" name="opt" value="'+i+'" '+(chosen===i?'checked':'')+' onchange="choose('+i+')"> '+opt+'</label>';
+  });
+  hs+='</div>';
+  if(show){ hs+='<div class="exp"><strong>Explanation:</strong> '+q.x+'</div>'; }
+  const last = current===Q.length-1;
+  hs+='<div class="qnav"><button onclick="go(-1)" '+(current===0?'disabled':'')+'>&larr; Back</button>';
+  hs+='<div class="qcontrols">';
+  if(mode==='study' && !revealed[current]) hs+='<button onclick="reveal()">Reveal answer</button>';
+  hs+='<button class="primary" onclick="go(1)">'+(last?'Review / End':'Next &rarr;')+'</button>';
+  hs+='</div></div>';
+  quiz.innerHTML=hs;
+}
+function choose(i){ answers[current]=i; updateProgress(); renderCurrent(); }
+function reveal(){ revealed[current]=true; renderCurrent(); }
+function go(dir){
+  const nxt=current+dir;
+  if(nxt<0) return;
+  if(nxt>=Q.length){ endExam(); return; }
+  current=nxt; renderCurrent();
+}
+function endExam(){
+  stopTimer();
+  const answered=answers.filter(a=>a!==null).length;
+  let correct=0; const dom={};
+  Object.keys(DOMAINS).forEach(k=>dom[k]={t:0,c:0});
+  Q.forEach((q,i)=>{ dom[q.d].t++; if(answers[i]===q.a){ correct++; dom[q.d].c++; } });
+  const pct=Math.round(correct/Q.length*100);
+  document.getElementById('scnum').textContent=correct;
+  const pass = pct>=PASS_PCT;
+  document.getElementById('verdict').textContent = 'You answered '+answered+' of '+Q.length+'. Score: '+pct+'% (ITIL 4 pass is typically 70%). '+(pass?'PASS.':'Below pass mark.')+'';
+  renderPie(dom,pct);
+  const bd=document.getElementById('breakdown'); bd.innerHTML='';
+  Object.keys(DOMAINS).forEach(k=>{
+    const d=dom[k]; const p=d.t?Math.round(d.c/d.t*100):0;
+    const cls = p>=PASS_PCT?'ok':'no';
+    bd.innerHTML+='<div class="brow"><span>'+DOMAINS[k]+' <span style="color:var(--muted)">('+d.t+' Q)</span></span><span class="pct '+cls+'">'+d.c+'/'+d.t+' * '+p+'%</span></div>';
+  });
+  const rec=document.getElementById('rec'); rec.classList.add('show');
+  const weakest=Object.keys(DOMAINS).map(k=>({k,p:dom[k].t?dom[k].c/dom[k].t:1})).sort((a,b)=>a.p-b.p)[0];
+  const ul=document.getElementById('recul'); ul.innerHTML='';
+  (STUDYGUIDE[weakest.k]||[]).forEach(t=>ul.innerHTML+='<li>'+t+'</li>');
+  const rv=document.getElementById('review'); rv.innerHTML='<h3 style="margin:18px 0 8px">Review</h3>';
+  Q.forEach((q,i)=>{
+    const ok=answers[i]===q.a;
+    rv.innerHTML+='<div class="review-item"><div class="rq">'+(i+1)+'. '+q.q+'</div>'+
+      '<div class="rr '+(ok?'ok':'no')+'">'+(ok?'Correct':'Your answer: '+(answers[i]!==null?q.o[answers[i]]:'--'))+' | Correct: '+q.o[q.a]+'</div>'+
+      '<div class="rx"><strong>Why:</strong> '+q.x+'</div></div>';
+  });
+  document.getElementById('score').style.display='block';
+  document.getElementById('score').scrollIntoView({behavior:'smooth'});
+}
+function renderPie(dom, pct){
+  const colors={D:'#6ea8fe',T:'#c779e8'};
+  const segs=Object.keys(DOMAINS);
+  const total=segs.reduce((s,k)=>s+dom[k].t,0);
+  const R=70,Cx=90,Cy=90,sw=26;
+  let off=0,paths='';
+  segs.forEach(k=>{
+    const frac=dom[k].t/total, len=frac*2*Math.PI*R, col=colors[k]||'#888';
+    paths+='<circle cx="'+Cx+'" cy="'+Cy+'" r="'+R+'" fill="none" stroke="'+col+'" stroke-width="'+sw+'" '+
+      'stroke-dasharray="'+len+' '+(2*Math.PI*R-len)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 '+Cx+' '+Cy+')"></circle>';
+    off+=len;
+  });
+  document.getElementById('pie').innerHTML=
+    '<svg viewBox="0 0 180 180" width="200" height="200">'+paths+
+    '<text x="90" y="84" text-anchor="middle" font-size="26" font-weight="700" fill="#e8ecf5">'+pct+'%</text>'+
+    '<text x="90" y="104" text-anchor="middle" font-size="11" fill="#9aa6c0">correct</text></svg>'+
+    '<div class="pielabel">Segments sized by question count per module</div>';
+}
+function resetExam(){
+  for(let i=0;i<Q.length;i++){answers[i]=null; revealed[i]=false;}
+  current=0; document.getElementById('score').style.display='none';
+  if(mode==='exam') startTimer(); updateProgress(); renderCurrent();
+}
+setMode('study');
+updateProgress();
+</script>
+</body></html>
